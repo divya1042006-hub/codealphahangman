@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ Ultimate Interactive Hangman ★</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+    <!-- Confetti Canvas Layer -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Background Particles -->
+    <div class="ambient-glow"></div>
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="glass-container">
+        <!-- Header & Action Dashboard -->
+        <header>
+            <div class="logo">
+                <span class="star">★</span> HANGMAN <span class="star">★</span>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Theme Switcher -->
+                <div class="theme-picker">
+                    <button class="theme-dot theme-cyberpunk-dot active" title="Cyberpunk Purple" onclick="changeTheme('cyberpunk')"></button>
+                    <button class="theme-dot theme-cosmic-dot" title="Cosmic Teal" onclick="changeTheme('cosmic')"></button>
+                    <button class="theme-dot theme-crimson-dot" title="Crimson Midnight" onclick="changeTheme('crimson')"></button>
+                </div>
+
+                <div class="score-card">
+                    <span class="score-label">Score</span>
+                    <span id="score-val">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="game-layout">
+            <!-- Left Panel: SVG Visualizer & Sound / Hint Controls -->
+            <section class="visual-panel">
+                <svg id="hangman-svg" viewBox="0 0 200 250">
+                    <!-- Gallows -->
+                    <line x1="20" y1="230" x2="180" y2="230" class="gallows-base" />
+                    <line x1="60" y1="230" x2="60" y2="20" class="gallows" />
+                    <line x1="60" y1="20" x2="130" y2="20" class="gallows" />
+                    <line x1="130" y1="20" x2="130" y2="50" class="gallows" />
+                    <line x1="60" y1="50" x2="90" y2="20" class="gallows-support" />
+
+                    <!-- Stick figure parts with clean drawing animations -->
+                    <circle cx="130" cy="70" r="20" id="part-head" class="rope-part" />
+                    <line x1="130" y1="90" x2="130" y2="150" id="part-body" class="rope-part" />
+                    <line x1="130" y1="110" x2="100" y2="130" id="part-left-arm" class="rope-part" />
+                    <line x1="130" y1="110" x2="160" y2="130" id="part-right-arm" class="rope-part" />
+                    <line x1="130" y1="150" x2="100" y2="190" id="part-left-leg" class="rope-part" />
+                    <line x1="130" y1="150" x2="160" y2="190" id="part-right-leg" class="rope-part" />
+                </svg>
+                
+                <div class="attempts-display">
+                    Attempts remaining: <span id="attempts-left">6</span>
+                </div>
+            </section>
+
+            <!-- Right Panel: Interactive Game Mechanics -->
+            <section class="control-panel">
+                <div class="top-row">
+                    <!-- Difficulty Selection -->
+                    <div class="difficulty-section">
+                        <h3>Difficulty</h3>
+                        <div class="diff-buttons">
+                            <button class="btn active" id="btn-easy" onclick="setDifficulty('EASY')">Easy</button>
+                            <button class="btn" id="btn-hard" onclick="setDifficulty('HARD')">Hard</button>
+                        </div>
+                    </div>
+
+                    <!-- Hints System -->
+                    <div class="hint-section">
+                        <h3>Stuck?</h3>
+                        <button class="btn btn-hint" id="btn-hint" onclick="buyHint()">
+                            Get Hint <span class="hint-cost">(-25 pts)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Word Display -->
+                <div class="word-display-container">
+                    <div id="word-display" class="word-letters"></div>
+                </div>
+
+                <!-- Virtual Keyboard -->
+                <div class="keyboard-container">
+                    <div id="keyboard" class="keyboard-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal overlay on round completion -->
+        <div class="modal" id="game-modal">
+            <div class="modal-content">
+                <div class="modal-icon" id="modal-icon">🏆</div>
+                <h2 id="modal-title">You Win</h2>
+                <p id="modal-message">The secret word was WIZARD</p>
+                <button class="btn btn-primary" onclick="resetGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
